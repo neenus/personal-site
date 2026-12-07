@@ -65,7 +65,7 @@ const ContactForm = () => {
     const token = await recaptchaRef.current.executeAsync();
     recaptchaRef.current.reset();
 
-    const endpoint = process.env.REACT_APP_AWS_API_GATEWAY_URL;
+    const endpoint = import.meta.env.REACT_APP_AWS_API_GATEWAY_URL;
     const { name, email, message } = state;
     if (!formReady) {
       setSnackbar({
@@ -194,7 +194,7 @@ const ContactForm = () => {
       <ReCAPTCHA
         ref={recaptchaRef}
         size="invisible"
-        sitekey={process.env.REACT_APP_SITE_KEY}
+        sitekey={import.meta.env.REACT_APP_SITE_KEY}
       ></ReCAPTCHA>
     </div>
   );
