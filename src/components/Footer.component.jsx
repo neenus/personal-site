@@ -5,7 +5,10 @@ import LinkedInIcon from "@mui/icons-material/LinkedIn";
 const getStyles = theme => ({
   footer: {
     padding: theme.spacing(1),
-    color: "white"
+    color: "white",
+    display: "flex",
+    justifyContent: "space-around",
+    alignItems: "center"
   },
   socialLinks: {
     display: "flex",
@@ -24,9 +27,6 @@ const Footer = () => {
     <Box
       id="footer"
       sx={styles.footer}
-      display="flex"
-      justifyContent="space-around"
-      alignItems="center"
     >
       <Typography variant="caption">
         &copy; Neenus Gabriel

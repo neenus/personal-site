@@ -1,17 +1,15 @@
 import { createRef } from "react";
 import { useSpring, animated } from "react-spring";
 import useScroll from "../../hooks/useScroll";
-import getStyles from "../../hooks/useStyles";
+import styles from "./HomePage.styles";
 import DoubleArrowOutlinedIcon from "@mui/icons-material/DoubleArrowOutlined";
 import About from "../../components/About.component";
 import Title from "../../components/Title.component";
 import Footer from "../../components/Footer.component";
 import Contact from "../../components/ContactSection";
-import { CardMedia, Box, Fab, useTheme } from "@mui/material";
+import { CardMedia, Box, Fab } from "@mui/material";
 
 const HomePage = () => {
-  const theme = useTheme();
-  const styles = getStyles(theme);
   const aboutRef = createRef();
   const scrollPosition = useScroll();
 
@@ -42,12 +40,14 @@ const HomePage = () => {
       >
         <div style={styles.overlay}>
           <Box
-            minHeight="70vh"
-            display="flex"
-            flexDirection="column"
-            justifyContent="center"
-            alignItems="center"
-            color="white"
+            sx={{
+              minHeight: "70vh",
+              display: "flex",
+              flexDirection: "column",
+              justifyContent: "center",
+              alignItems: "center",
+              color: "white"
+            }}
           >
             <Title variant="h2" message="Neenus Gabriel" className="title" />
             <Title

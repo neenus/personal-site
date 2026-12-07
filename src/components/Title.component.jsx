@@ -1,6 +1,6 @@
-import { Typography, useTheme } from "@mui/material";
+import { Typography } from "@mui/material";
 
-const getStyles = theme => ({
+const styles = {
   title: {
     textTransform: "uppercase",
     fontWeight: 700,
@@ -23,11 +23,9 @@ const getStyles = theme => ({
       bottom: -10
     }
   }
-});
+};
 
 const Title = ({ variant, message, className }) => {
-  const theme = useTheme();
-  const styles = getStyles(theme);
   return (
     <Typography
       variant={variant}
