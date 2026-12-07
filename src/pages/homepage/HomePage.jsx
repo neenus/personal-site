@@ -1,5 +1,5 @@
 import { createRef } from "react";
-import { useSpring, animated } from "react-spring";
+import { useSpring, animated } from "@react-spring/web";
 import useScroll from "../../hooks/useScroll";
 import styles from "./HomePage.styles";
 import DoubleArrowOutlinedIcon from "@mui/icons-material/DoubleArrowOutlined";
