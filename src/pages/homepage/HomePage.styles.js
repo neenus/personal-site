@@ -1,4 +1,4 @@
-const getStyles = theme => ({
+const styles = {
   media: {
     height: "100vh",
     backgroundPosition: "center",
@@ -16,17 +16,17 @@ const getStyles = theme => ({
     transform: "translate(-50%, 50%)"
   },
   down: {
-    "&>:nth-child(1)": {
+    "& > svg:nth-of-type(1)": {
       transition: "transform 0.75s ease-in-out",
       transform: "rotate(90deg)"
     }
   },
   up: {
-    "&>:nth-child(1)": {
+    "& > svg:nth-of-type(1)": {
       transition: "transform 0.75s ease-in-out",
       transform: "rotate(-90deg)"
     }
   }
-});
+};
 
-export default getStyles;
+export default styles;

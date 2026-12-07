@@ -4,14 +4,13 @@ import {
   useTheme,
   useMediaQuery,
   Snackbar,
-  IconButton,
   CircularProgress,
   Alert as MuiAlert
 } from "@mui/material";
 import useForm from "../hooks/useForm";
-import { Send, Close as CloseIcon } from "@mui/icons-material";
+import { Send } from "@mui/icons-material";
 import axios from "axios";
-import React, { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 import FormInput from "./FormInput.component";
 import ReCAPTCHA from "react-google-recaptcha";
 
@@ -23,9 +22,6 @@ const getStyles = theme => ({
     padding: theme.spacing(1),
     margin: theme.spacing(0, "auto"),
     maxWidth: theme.spacing(125)
-  },
-  snackbar: {
-    fontSize: "2rem"
   },
   wrapper: {
     margin: theme.spacing(1),
@@ -40,6 +36,8 @@ const getStyles = theme => ({
     zIndex: 10
   }
 });
+
+const Alert = props => <MuiAlert elevation={6} variant="filled" {...props} />;
 
 const ContactForm = () => {
   const recaptchaRef = useRef();
@@ -59,10 +57,6 @@ const ContactForm = () => {
       message: "",
       open: false
     });
-
-  const Alert = props => {
-    return <MuiAlert elevation={6} variant="filled" {...props} />;
-  };
 
   const { state, handleBlur, handleChange, handleSubmit, errors, loading } =
     useForm(submit);
@@ -137,18 +131,9 @@ const ContactForm = () => {
     <div id="contact-form" style={styles.root}>
       <Snackbar
         anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
-        fontSize="large"
         open={snackbar.open}
         autoHideDuration={4000}
         onClose={handleClose}
-        message={snackbar.message}
-        action={
-          <React.Fragment>
-            <IconButton color="secondary" size="small" onClick={handleClose}>
-              <CloseIcon fontSize="small" />
-            </IconButton>
-          </React.Fragment>
-        }
       >
         <Alert
           onClose={handleClose}

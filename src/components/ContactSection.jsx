@@ -24,11 +24,13 @@ const Contact = () => {
     <div>
       <Grid
         container
-        justifyContent="center"
-        alignItems="stretch"
-        sx={styles.grid}
+        sx={{
+          justifyContent: "center",
+          alignItems: "stretch",
+          ...styles.grid
+        }}
       >
-        <Grid item xs={12} md={3}>
+        <Grid size={{ xs: 12, md: 3 }}>
           <Card
             square
             elevation={0}
@@ -59,7 +61,7 @@ const Contact = () => {
             </CardContent>
           </Card>
         </Grid>
-        <Grid item xs={12} md={6}>
+        <Grid size={{ xs: 12, md: 6 }}>
           <Card square elevation={0} style={{ minHeight: "100%" }}>
             <ContactForm />
           </Card>

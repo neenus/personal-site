@@ -4,8 +4,15 @@ import {
   Typography,
   Button,
   ButtonGroup,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogContentText,
+  DialogActions,
+  IconButton,
   useTheme
 } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import { forwardRef, useState } from "react";
 import { PopupModal } from "react-calendly";
 import Title from "./Title.component";
@@ -40,7 +47,10 @@ const getStyles = theme => ({
   },
   dialogTitle: {
     display: "flex",
-    justifyContent: "center"
+    justifyContent: "center",
+    fontFamily: "Montserrat",
+    textTransform: "uppercase",
+    paddingX: theme.spacing(7)
   },
   closeButton: {
     position: "absolute",
@@ -97,6 +107,8 @@ const CalendlyBtn = ({ url, pageSettings, utm }) => {
 const About = forwardRef((props, ref) => {
   const theme = useTheme();
   const styles = getStyles(theme);
+  const [photoDialogOpen, setPhotoDialogOpen] = useState(false);
+  const closePhotoDialog = () => setPhotoDialogOpen(false);
 
   const handleClick = () => {
     // scroll all the way to the bottom of the page
@@ -110,11 +122,13 @@ const About = forwardRef((props, ref) => {
   return (
     <div id="about" style={styles.root} ref={ref}>
       <Box
-        sx={styles.container}
-        display="flex"
-        flexDirection="column"
-        justifyContent="center"
-        alignItems="center"
+        sx={{
+          ...styles.container,
+          display: "flex",
+          flexDirection: "column",
+          justifyContent: "center",
+          alignItems: "center"
+        }}
       >
         <Title variant="h4" message="About me" className="subtitle" />
         <Typography>
@@ -134,12 +148,44 @@ const About = forwardRef((props, ref) => {
           sx={styles.large}
           src={"/20170514_001355.jpg"}
           alt="A horrible headshot of myself"
-          onClick={() =>
-            alert(
-              "I know quality of this image is horrible if you're a photographer or know anything about professional headshots I'd like to talk to you please 😀"
-            )
-          }
+          onClick={() => setPhotoDialogOpen(true)}
         />
+        <Dialog
+          open={photoDialogOpen}
+          onClose={closePhotoDialog}
+          aria-labelledby="photo-dialog-title"
+          aria-describedby="photo-dialog-description"
+        >
+          <DialogTitle id="photo-dialog-title" sx={styles.dialogTitle}>
+            About that photo...
+          </DialogTitle>
+          <IconButton
+            aria-label="close"
+            onClick={closePhotoDialog}
+            sx={styles.closeButton}
+          >
+            <CloseIcon />
+          </IconButton>
+          <DialogContent>
+            <DialogContentText id="photo-dialog-description">
+              I know the quality of this image is horrible. If you're a
+              photographer or know anything about professional headshots I'd
+              like to talk to you please 😀
+            </DialogContentText>
+          </DialogContent>
+          <DialogActions sx={{ justifyContent: "center", pb: 3 }}>
+            <Button
+              variant="outlined"
+              sx={styles.btn}
+              onClick={() => {
+                closePhotoDialog();
+                handleClick();
+              }}
+            >
+              Get in touch
+            </Button>
+          </DialogActions>
+        </Dialog>
         <ButtonGroup>
           <Button
             onClick={handleClick}
