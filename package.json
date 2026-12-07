@@ -8,6 +8,9 @@
     "type": "git",
     "url": "https://github.com/neenus/personal-site"
   },
+  "engines": {
+    "node": ">=22.23.5"
+  },
   "dependencies": {
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
